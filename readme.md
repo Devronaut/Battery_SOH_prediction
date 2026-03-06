@@ -1,16 +1,21 @@
-# Lithium-ion_battery_SOH_Prediction
+# Lithium-ion Battery State of Health Prediction
 
-This project implements machine learning models to predict critical battery performance metrics (State of Charge and State of Health) using NASA's lithium-ion battery dataset.
+This project analyzes lithium-ion battery degradation behaviour and estimates State of Health (SOH) using battery cycling data from the NASA Prognostics Data Repository. The goal is to understand battery aging patterns and develop models that can assist Battery Management Systems (BMS) in monitoring battery health and predicting performance degradation.
 
 ## Project Overview
 
-The project analyzes battery cycling data to predict degradation patterns and performance metrics using both deep learning (LSTM) and traditional machine learning (XGBoost) approaches. The implementation enables accurate estimation of battery health, which is crucial for battery management systems in various applications.
+Lithium-ion batteries degrade over repeated charge–discharge cycles, leading to capacity fade and reduced performance. The project analyzes battery cycling data to predict degradation patterns and performance metrics using both deep learning (LSTM) and traditional machine learning (XGBoost) approaches. The implementation enables accurate estimation of battery health, which is crucial for battery management systems in various applications.
+
+## Applications
+ -> Battery Management Systems (BMS)
+ -> Electric Vehicles
+ -> Energy storage monitoring
+ -> Predictive maintenance of battery systems
+ -> Battery health diagnostics
 
 ## Dataset
 
-The project uses NASA's battery dataset, which contains cycling data for lithium-ion batteries running to failure under different operational conditions. The dataset includes measurements such as voltage, current, temperature, and capacity for each charge-discharge cycle.
-
-To obtain the dataset, follow the instructions in the [data/README.md](data/README.md) file.
+The project uses NASA's battery dataset, which contains cycling data for lithium-ion batteries running to failure under different operational conditions. The dataset includes measurements such as voltage, current, temperature, and capacity for each charge-discharge cycle. These measurements are used to analyze battery degradation behaviour and estimate the State of Health (SOH) of lithium-ion cells.
 
 ## Project Structure
 
@@ -36,26 +41,24 @@ battery-prediction/
 └── LICENSE                  # License file
 ```
 
-## Installation
+## Methodology
 
-1. Clone this repository:
-   ```
-   git clone https://github.com/username/battery-prediction.git
-   cd battery-prediction
-   ```
+The project follows these steps:
 
-2. Create and activate a virtual environment (optional but recommended):
-   ```
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
+1) Data preprocessing and cleaning of battery cycling data
+2) Exploratory analysis of battery capacity degradation
+3) Feature extraction from battery cycle measurements
+4) Model development for estimating battery State of Health
+5) Evaluation and comparison of model performance
 
-3. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
+## Dependencies
 
-4. Download the dataset following instructions in `data/README.md`
+- Python 3.8+
+- TensorFlow/Keras
+- XGBoost
+- Pandas/NumPy
+- Matplotlib/Seaborn
+- SciPy/Scikit-learn
 
 ## Usage
 
@@ -124,25 +127,7 @@ XGBoost predictions lie very close to the diagonal, indicating higher accuracy, 
 
 ![Model Predictions](notebooks/model_predictions.png)
 
-### 💡 Conclusion
+### Conclusion
 - Battery capacity degrades steadily over cycling, with unit B0018 showing the steepest decline.
 - XGBoost significantly outperforms LSTM for SOH prediction in terms of error and fit.
 - Predictive modeling is a strong tool for forecasting battery health and optimizing maintenance cycles.
-
-## Dependencies
-
-- Python 3.8+
-- TensorFlow/Keras
-- XGBoost
-- Pandas/NumPy
-- Matplotlib/Seaborn
-- SciPy/Scikit-learn
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Acknowledgments
-
-- NASA Prognostics Center of Excellence for providing the battery dataset
-- B. Saha and K. Goebel (2007). "Battery Data Set", NASA Ames Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA.
